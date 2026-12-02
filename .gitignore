@@ -167,3 +167,6 @@ build/
 Thumbs.db
 *.swp
 .idea/
+
+# Vitest 5 artifacts (reports, attachments, blob output)
+.vitest/
