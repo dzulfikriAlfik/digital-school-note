@@ -1,0 +1,7 @@
+# Trivy exceptions — use only when a fixed version exists but cannot be adopted yet.
+# Format: <advisory ID> exp:<YYYY-MM-DD>   (after the expiry date the finding fails the scan again)
+# Every entry needs a comment line above it: package, reason, and review date.
+#
+# Example:
+# # some-package — fix requires a major migration planned in PR #NN; review by 2027-01-15
+# CVE-2099-00000 exp:2027-01-15
