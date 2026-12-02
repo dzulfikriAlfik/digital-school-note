@@ -3,3 +3,5 @@ coverage
 logs
 package-lock.json
 *.tsbuildinfo
+
+.vitest
