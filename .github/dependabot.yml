@@ -10,6 +10,8 @@ updates:
     cooldown:
       default-days: 3
     groups:
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
       api-minor-and-patch:
         update-types: [minor, patch]
     commit-message:
