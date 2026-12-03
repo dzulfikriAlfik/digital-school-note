@@ -20,18 +20,18 @@ export enum LogFormat {
 
 /**
  * Everything the logger needs to know about its environment.
- * Built from DEFAULT_LOGGER_SETTINGS today; step 2e builds it from the validated config.
+ * Kept as one object so the source of these values can change without touching the logger.
  */
 export interface LoggerSettings {
   readonly level: LogLevel;
   readonly format: LogFormat;
-  /** Daily-rotated files are for local development; containers log to stdout only (D35). */
+  /** Daily-rotated files are meant for local development; containers log to stdout only. */
   readonly fileEnabled: boolean;
   /** Resolved against `process.cwd()`, so `src/` (Vitest) and `dist/` (node) agree. */
   readonly directory: string;
 }
 
-/** Development defaults until step 2e moves these values into the validated config. */
+/** Local development defaults, used until environment-based configuration is in place. */
 export const DEFAULT_LOGGER_SETTINGS: LoggerSettings = {
   level: LogLevel.Debug,
   format: LogFormat.Pretty,
@@ -42,7 +42,7 @@ export const DEFAULT_LOGGER_SETTINGS: LoggerSettings = {
 /** Name shown in the pretty console output. */
 export const LOGGER_APP_NAME = "DSN Api";
 
-/** Daily rotation policy (D35): 20 MB per file, gzip archives, app 14 days, errors 30 days. */
+/** Daily rotation policy: 20 MB per file, gzip archives, app logs kept 14 days, errors 30 days. */
 export const LOG_ROTATION = {
   datePattern: "YYYY-MM-DD",
   maxSize: "20m",
