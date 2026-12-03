@@ -10,8 +10,14 @@ updates:
     cooldown:
       default-days: 3
     ignore:
-      # TypeScript 7 breaks the Dependabot job (npm resolution fails, then hangs).
-      # Remove this rule when TypeScript 7 evaluation is done.
+      # TypeScript 7 is on hold (DEP-2 / D34, checked 2026-12-03).
+      # Blockers: @nestjs/schematics peers typescript@^6, and @nestjs/cli
+      # pins typescript ~6.0.2 because `nest build` needs the compiler API
+      # that TS 7.0 does not ship (expected in 7.1).
+      # Remove this rule only when all three hold:
+      #   1. `npm view typescript version` is >= 7.1.0
+      #   2. `npm view @nestjs/cli@latest dependencies.typescript` accepts 7
+      #   3. `npm view @nestjs/schematics@latest peerDependencies.typescript` accepts 7
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:
