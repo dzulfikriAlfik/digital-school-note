@@ -25,7 +25,7 @@ export type AppWinstonOptions = WinstonModuleOptions & {
  * container runtime can collect it. Daily-rotated files are optional and always JSON;
  * errors also go to a separate file that is kept longer.
  *
- * @param settings - Logger settings; constants today, the validated config after step 2e.
+ * @param settings - Logger settings (level, console format, file output, log directory).
  * @returns Options for `WinstonModule.forRoot()`.
  */
 export function createWinstonOptions(
@@ -34,7 +34,6 @@ export function createWinstonOptions(
   const fileTransports = settings.fileEnabled
     ? createFileTransports(settings)
     : [];
-
   return {
     level: settings.level,
     transports: [createConsoleTransport(settings), ...fileTransports],
@@ -52,7 +51,6 @@ function createConsoleTransport(
     settings.format === LogFormat.Json
       ? createJsonFormat()
       : createPrettyFormat();
-
   return new winston.transports.Console({ format });
 }
 
