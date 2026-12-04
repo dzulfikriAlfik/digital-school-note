@@ -3,7 +3,7 @@ import { join } from "node:path";
 import winston from "winston";
 import DailyRotateFile from "winston-daily-rotate-file";
 import {
-  DEFAULT_LOGGER_SETTINGS,
+  LogFormat,
   LogLevel,
   type LoggerSettings,
 } from "./logger.constants.js";
@@ -11,7 +11,9 @@ import { createWinstonOptions } from "./winston.config.js";
 
 // Write into the OS temp dir so tests never create api/logs.
 const SETTINGS: LoggerSettings = {
-  ...DEFAULT_LOGGER_SETTINGS,
+  level: LogLevel.Debug,
+  format: LogFormat.Pretty,
+  fileEnabled: true,
   directory: join(tmpdir(), "dsn-logger-spec"),
 };
 

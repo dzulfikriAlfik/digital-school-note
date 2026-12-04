@@ -31,13 +31,8 @@ export interface LoggerSettings {
   readonly directory: string;
 }
 
-/** Local development defaults, used until environment-based configuration is in place. */
-export const DEFAULT_LOGGER_SETTINGS: LoggerSettings = {
-  level: LogLevel.Debug,
-  format: LogFormat.Pretty,
-  fileEnabled: true,
-  directory: "logs",
-};
+/** Log directory used when `LOG_DIR` is not set, relative to the working directory. */
+export const DEFAULT_LOG_DIRECTORY = "logs";
 
 /** Name shown in the pretty console output. */
 export const LOGGER_APP_NAME = "DSN Api";
